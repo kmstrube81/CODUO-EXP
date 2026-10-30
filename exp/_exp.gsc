@@ -277,6 +277,11 @@ EXP_PlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sH
 		
     if(!isDefined(attacker) || !isPlayer(attacker))
         return;	
+
+    if(sHitLoc == "head" && sMeansOfDeath != "MOD_MELEE")
+    {
+            attacker.notification = "headshot";
+    }
 		
 	//reset killstreak at this point
     self.pers["killstreak"] = undefined;
@@ -288,7 +293,7 @@ EXP_PlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sH
         level.exp_acesituation = true;
         level.exp_aceplayer = attacker;
     }
-    else if(level.exp_acesituation)
+    else if(isdefined(level.exp_acesituation) && level.exp_acesituation)
     {
         if(attacker != level.exp_aceplayer)
             level.exp_acesituation = false;
@@ -359,11 +364,6 @@ EXP_PlayerKilled(eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sH
     thread maps\mp\uox\_uox_arrays::arrayReadEach(self.assistDamage, ::EXP_PopAssists);
     //delete the array
     self.assistDamage = undefined;
-
-    if(sMeansOfDeath == "MOD_HEADSHOT")
-    {
-        attacker.notification = "headshot";
-    }
     
     //record kill for killstreak tracking
     if(!isDefined(attacker.pers["killstreak"]))
