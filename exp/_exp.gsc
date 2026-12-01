@@ -390,6 +390,9 @@ EXP_PlayerConnect()
 {
     //load player level. watch for stat menu?
     self thread EXP_LoadPlayer();
+    //abort if player is a bot
+    if(isDefined(self.pers["isBot"]))
+        return;
     self maps\mp\uox\_uox_loops::addToLoop(self, "medium", ::updateEXPHUD, "updateEXPHUD");
     self maps\mp\uox\_uox_loops::addToLoop(self, "medium", ::EXP_DrawPlayerCard, "EXP_DrawPlayerCard");
 }
@@ -464,6 +467,9 @@ EXP_LoadPlayer()
     self.pers["totalkills"] = 0;
     self.pers["totaldeaths"] = 0;
     self.pers["skill"] =  0;
+    //abort if bot
+    if(isDefined(self.pers["isBot"]))
+        return;
     self exp\_exp_weapons::EXP_checkLevelUnlocks();
     self thread exp\_query::load("exp, background, emblem, callsign, totalkills, totaldeaths, skill",
                                  "Experience Points, Playercard Background, Playercard Emblem, Playercard Callsign, Career Kills, Career Deaths, Skill Rating",
